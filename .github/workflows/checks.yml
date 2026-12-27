@@ -1,8 +1,15 @@
 # Validate shell syntax, regressions, and shell usage on pull requests.
 name: Dotfiles checks
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   shell:
     runs-on: ubuntu-latest
