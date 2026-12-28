@@ -37,19 +37,19 @@ chmod +x "$task_tmp/bin/"*
 export PATH="$task_tmp/bin:$PATH"
 script="$repo/.config/hypr/scripts/wallpaper.sh"
 bash "$script" --once
-[[ $(wc -l < "$TEST_LOG") == 1 ]]
+[[ $(wc -l < "$TEST_LOG") -eq 1 ]]
 TEST_WORKSPACE=6 bash "$script" --once
-[[ $(wc -l < "$TEST_LOG") == 1 ]]
+[[ $(wc -l < "$TEST_LOG") -eq 1 ]]
 rm "$TEST_LOG"
 bash "$script" &
 listener=$!
 for ((i=0; i<100; i++)); do [[ -f $TEST_LOG ]] && break; sleep 0.01; done
 bash "$script"
 wait "$listener"
-[[ $(wc -l < "$TEST_LOG") == 2 ]]
+[[ $(wc -l < "$TEST_LOG") -eq 2 ]]
 rm "$TEST_LOG"
 TEST_EVENT_FAIL=1 bash "$script" 2> "$task_tmp/errors"
-[[ $(wc -l < "$TEST_LOG") == 1 ]]
+[[ $(wc -l < "$TEST_LOG") -eq 1 ]]
 grep -q 'Could not read active workspace' "$task_tmp/errors"
 rm "$TEST_LOG.fail"
 rm "$HOME/Pictures/Wallpapers/csm_wallpaper.jpg"

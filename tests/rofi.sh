@@ -76,7 +76,7 @@ if TEST_DECODE_FAIL=1 bash "$clipboard" >/dev/null 2>&1; then exit 1; fi
 rm "$TEST_DIR/count"
 TEST_INDEX=1 bash "$repo/.config/rofi/scripts/wifi.sh"
 [[ $(tail -n 1 "$TEST_DIR/kitty") == 'Guest: Network\name' ]]
-[[ $(wc -l < "$TEST_DIR/menu") == 2 ]]
+[[ $(wc -l < "$TEST_DIR/menu") -eq 2 ]]
 rm "$TEST_DIR/count" "$TEST_DIR/kitty"
 TEST_ACTION=cancel bash "$repo/.config/rofi/scripts/wifi.sh"
 [[ ! -f $TEST_DIR/kitty ]]

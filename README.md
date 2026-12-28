@@ -176,6 +176,10 @@ links this checkout and is not a preview operation.
 ./scripts/install-symlinks.sh
 ```
 
+Run `./scripts/install-symlinks.sh --check` to inspect managed links without
+changing your home directory. It lists missing, dangling and misdirected links
+and exits nonzero on drift. It skips shell migration and Git configuration checks.
+
 Existing conflicting files, directories, and symlinks are preserved in unique backup directories before replacement.
 
 ## System optimizations

@@ -24,22 +24,37 @@ RC
 bash "$repo/scripts/install-symlinks.sh" >/dev/null
 [[ -L $HOME/.config/kitty && -L $HOME/.config/waybar ]]
 [[ $(git config --global user.name) == 'Local User' ]]
-[[ $(git config --global --get-all include.path | wc -l) == 1 ]]
+[[ $(git config --global --get-all include.path | wc -l) -eq 1 ]]
 [[ $(cat "$HOME/.bashrc.d/local.sh") == 'local shell' ]]
 [[ $(cat "$HOME/.bashrc") == *'export KEEP_ME=yes'* ]]
-[[ $(find "$HOME/.config" -maxdepth 1 -name 'kitty.backup-*' | wc -l) == 1 ]]
-[[ $(find "$HOME/.config" -maxdepth 1 -name 'waybar.backup-*' | wc -l) == 1 ]]
+[[ $(find "$HOME/.config" -maxdepth 1 -name 'kitty.backup-*' | wc -l) -eq 1 ]]
+[[ $(find "$HOME/.config" -maxdepth 1 -name 'waybar.backup-*' | wc -l) -eq 1 ]]
 bash "$repo/scripts/install-symlinks.sh" >/dev/null
-[[ $(git config --global --get-all include.path | wc -l) == 1 ]]
-[[ $(find "$HOME/.config" -maxdepth 1 -name 'waybar.backup-*' | wc -l) == 1 ]]
+[[ $(git config --global --get-all include.path | wc -l) -eq 1 ]]
+[[ $(find "$HOME/.config" -maxdepth 1 -name 'waybar.backup-*' | wc -l) -eq 1 ]]
 # Portable fragments must not initialize interactive tools in a script.
 bash -c 'source "$HOME/.bashrc.d/dotfiles.sh"; ! alias syu >/dev/null 2>&1'
 # A checkout reached through a symlink must still install physical source paths.
 ln -s "$repo" "$task_tmp/checkout"
 bash "$task_tmp/checkout/scripts/install-symlinks.sh" >/dev/null
 bash "$task_tmp/checkout/scripts/install-symlinks.sh" >/dev/null
-[[ $(find "$HOME/.config" -maxdepth 1 -name 'kitty.backup-*' | wc -l) == 1 ]]
-[[ $(find "$HOME/.config" -maxdepth 1 -name 'waybar.backup-*' | wc -l) == 1 ]]
+[[ $(find "$HOME/.config" -maxdepth 1 -name 'kitty.backup-*' | wc -l) -eq 1 ]]
+[[ $(find "$HOME/.config" -maxdepth 1 -name 'waybar.backup-*' | wc -l) -eq 1 ]]
+# Inspection reports every broken target and leaves destinations untouched.
+installer="$repo/scripts/install-symlinks.sh"
+bash "$installer" --check
+unlink "$HOME/.config/kitty"
+unlink "$HOME/.config/waybar"
+ln -s "$HOME/.config/btop" "$HOME/.config/kitty"
+ln -s "$HOME/absent" "$HOME/.config/waybar"
+unlink "$HOME/.bashrc.d/dotfiles.sh"
+if bash "$installer" --check > "$task_tmp/report" 2>&1; then exit 1; fi
+grep -q 'Wrong target: .*kitty' "$task_tmp/report"
+grep -q 'Dangling: .*waybar' "$task_tmp/report"
+grep -q 'Missing: .*dotfiles.sh' "$task_tmp/report"
+[[ ! -e $HOME/.bashrc.d/dotfiles.sh && -L $HOME/.config/waybar && ! -e $HOME/.config/waybar ]]
+if bash "$installer" --typo; then exit 1; fi
+[[ ! -e $HOME/.bashrc.d/dotfiles.sh ]]
 # Missing prerequisites must be named before any local startup file is changed.
 for missing in python3 git; do
     isolated="$task_tmp/missing-$missing"
