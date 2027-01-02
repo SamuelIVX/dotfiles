@@ -14,6 +14,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   secrets:
-    uses: SamuelIVX/workflows/.github/workflows/gitleaks.yml@96444f3d6e8330b5d272dc7127a6201260974921 # v1.1.0
+    uses: SamuelIVX/workflows/.github/workflows/gitleaks.yml@1773994fe354f1ac215a9e12c7d59903b9d26195 # v1.3.0
   workflows:
-    uses: SamuelIVX/workflows/.github/workflows/workflow-validation.yml@96444f3d6e8330b5d272dc7127a6201260974921 # v1.1.0
+    uses: SamuelIVX/workflows/.github/workflows/workflow-validation.yml@1773994fe354f1ac215a9e12c7d59903b9d26195 # v1.3.0
